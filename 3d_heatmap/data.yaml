@@ -1,0 +1,6 @@
+train: C:/Users/chsr1/project/3d_heatmap/train/images
+val: C:/Users/chsr1/project/3d_heatmap/valid/images
+test: C:/Users/chsr1/project/3d_heatmap/test/images
+
+nc: 2
+names: ['Car', 'Human']
