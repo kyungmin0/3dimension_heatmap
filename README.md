@@ -1,4 +1,4 @@
-# 360° Real-time 3D Dynamic Risk Heatmap & VRP Routing Engine
+# 360° Real-time 3D Dynamic Risk Heatmap & VRP Path Optimization System
 
 360도 전방위 파노라마(ERP) 영상에서 차량 및 보행자를 실시간으로 탐지·추적하고, 단안 깊이 추정(DAP)과 시계열 예측(Kalman Filter)·밀집도 군집화(DBSCAN)를 결합해 **동적 위험도 히트맵**을 생성하는 인지(Perception) 엔진입니다.  
 향후 GPS/IMU 기반 **전역 매핑(Global Mapping)**을 거쳐 DRT(수요응답형 교통) 차량의 **VRP(다중 목적지 경로 최적화) 위험 가중치 산출**에 연동하는 것을 목표로 합니다.
@@ -42,12 +42,13 @@
 ## 📂 디렉터리 구조
 ```text
 3d_heatmap/
+├── acsh-yolov8.yaml        # custom YOLOv8 모델 구조 정의
+├── detect_object.py        # 객체 탐지 파일
 ├── integration.py          # 전체 실시간 파이프라인 실행 및 통합 영상 저장
 ├── heatmap_engine.py       # Kalman Filter(T+1), DBSCAN, 3D 투시 히트맵 엔진
 ├── custom_botsort.yaml     # 360° 파노라마 환경 최적화 BoT-SORT 설정 파일
-├── main.py                 # ACmix, C2f_ACmix 커스텀 모듈 정의
-└── result/
-    └── VID6_3d_combined.mp4  # 병합 결과 영상 출력 경로
+├── main.py                 # ACmix, C2f_ACmix 커스텀 모듈 정의 및 학습 파일
+└── result                  # 결과 영상 출력
 ```
 
 ---
