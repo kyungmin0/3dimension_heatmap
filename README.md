@@ -12,30 +12,8 @@
 
 ---
 
-## 🏗️ 시스템 아키텍처
-```text
-[360° ERP Panoramic Video Frames]
-       │
-       ├──► (Training) ACSH-YOLOv8 (Car & Human Detection)
-       │         ├──► Custom BoT-SORT (360° Re-ID & Clean ID Mapping)
-       │         └──► Bbox (x, y), Confidence, ID
-       │
-       └──► (Frozen) DAP (Depth Anything Panorama)
-                 └──► Metric Depth Map / Distance (z)
-       │
-       ▼
-[Dynamic Risk Modeling: heatmap_engine.py]
-  • ObjectKalman3D: 3D 위치 스무딩 및 T+1 미래 궤적 예측
-  • DBSCAN Clustering: 반경 2.5m 위험 밀집 구역(Danger Zone) 추출
-       │
-       ▼
-[3D Dynamic Risk Heatmap Visualization (1920x640 Side-by-Side)]
-  • 좌측: 360° 객체 추적 및 거리(m) 표시 화면
-  • 우측: 자차 중심 2.5D/3D 투시 등고선 위험도 히트맵
-       │
-       ▼ (Roadmap)
-[Global Mapping (GPS/IMU + OSM Link Matching)] ──► [VRP Path Optimization]
-```
+## 🏗️ System Architecture
+<img width="2688" height="1512" alt="프로젝트 시스템 아키텍쳐" src="https://github.com/user-attachments/assets/1db83b1e-3dcf-4503-a227-03e0387924f2" />
 
 ---
 
